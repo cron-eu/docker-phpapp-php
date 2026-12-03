@@ -152,7 +152,7 @@ Application root is `/app`. Application runs as user `application` (uid=1000).
 
 | Setting                                    | Image    | Default     | Description                                                                                                                              |
 |--------------------------------------------|----------|-------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| `XDEBUG_MODE`                              | fpm, ssh | debug       | Or set to `develop` (slow) or `none` to turn it off completely. See https://xdebug.org/docs/all_settings#mode                            |
+| `XDEBUG_MODE`                              | fpm, ssh | (off)       | Set to `debug` or `develop` (slow) to load Xdebug; unset, `off` or `none` do not load it. See https://xdebug.org/docs/all_settings#mode  |
 | `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME` | ssh      |             | These will create a `.my.cnf` for the user. You can use the same variables in your  `docker-compose.yml` to configure the MariaDB image. |
 | `APPLICATION_UID`, `APPLICATION_GID`       | fpm, ssh | 1000, 1000  | UID and GID for the application user. Change to match your local user in case you use bind-mounts (Linux only)                           |
 | `IMPORT_GITLAB_SERVER`                     | ssh      | git.cron.eu | Gitlab instance to import SSH key from                                                                                                   |

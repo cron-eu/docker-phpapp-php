@@ -92,6 +92,8 @@ for image in "$FPM_IMAGE" "$SSH_IMAGE"; do
     php -r 'exit(extension_loaded("xdebug") ? 0 : 1);'
   check docker run --rm --tmpfs /app -e XDEBUG_MODE=off "$image" \
     php -r 'exit(!extension_loaded("xdebug") ? 0 : 1);'
+  check docker run --rm --tmpfs /app -e XDEBUG_MODE=none "$image" \
+    php -r 'exit(!extension_loaded("xdebug") ? 0 : 1);'
   check docker run --rm --tmpfs /app -e PHP_DISABLE_EXTENSIONS=redis "$image" \
     php -r 'exit(!extension_loaded("redis") && extension_loaded("igbinary") ? 0 : 1);'
   check docker run --rm --tmpfs /app -e PHP_EXTENSIONS=redis "$image" \
