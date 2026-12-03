@@ -62,8 +62,8 @@ fi
 # Special handling for XDEBUG through XDEBUG_MODE:
 
 # Really disable XDEBUG if not required
-if [ -z "${XDEBUG_MODE}" ] || [ "${XDEBUG_MODE}" = "off" ]; then
-  # completely not load xdebug if its off
+if [ -z "${XDEBUG_MODE}" ] || [ "${XDEBUG_MODE}" = "off" ] || [ "${XDEBUG_MODE}" = "none" ]; then
+  # completely not load xdebug if its off; Xdebug itself rejects "none" and falls back to "develop"
   rm -f /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
 else
   echo "* Enabling XDEBUG: $XDEBUG_MODE"
