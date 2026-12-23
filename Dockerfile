@@ -48,7 +48,8 @@ RUN <<EOT bash
       "opcache"
       "pcntl"
       "pdo_mysql"
-      "redis"
+      # Pinned: 6.4.0 fails to build while PECL metadata lags behind its release
+      "redis-6.3.0"
       "shmop"
       "soap"
       "sockets"
